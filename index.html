@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tony Price — NOC &amp; Infrastructure Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E151C;
+    --bg-raised: #141E27;
+    --panel-line: #2A3B47;
+    --text-primary: #E7EEF2;
+    --text-muted: #7E97A6;
+    --amber: #F4A93B;
+    --teal: #48D6C6;
+    --red-led: #E8604C;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text-primary);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index:0;
+  }
+
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  :focus-visible{
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- NAV ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:10;
+    background:rgba(14,21,28,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .topbar-inner{
+    max-width:920px; margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:var(--mono); font-size:13px;
+  }
+  .brand{color:var(--text-primary); font-weight:600; letter-spacing:0.02em;}
+  .brand .dot{color:var(--teal);}
+  nav.links{display:flex; gap:22px;}
+  nav.links a{color:var(--text-muted); font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em;}
+  nav.links a:hover{color:var(--amber); text-decoration:none;}
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{padding: 64px 0 40px;}
+  .term{
+    background: var(--bg-raised);
+    border:1px solid var(--panel-line);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px;
+    border-bottom:1px solid var(--panel-line);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+  }
+  .term-dot{width:10px; height:10px; border-radius:50%;}
+  .term-dot.r{background:#E8604C;}
+  .term-dot.y{background:#F4A93B;}
+  .term-dot.g{background:#48D6C6;}
+  .term-title{
+    margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-muted);
+  }
+  .term-body{
+    padding:26px 24px 30px;
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--text-muted);
+    min-height: 210px;
+  }
+  .term-body .prompt{color:var(--teal);}
+  .term-body .path{color:var(--amber);}
+  .term-line{white-space:pre-wrap; opacity:0; animation: reveal 0.4s forwards;}
+  .term-body h1{
+    font-family:var(--sans);
+    font-size: clamp(28px, 4.2vw, 42px);
+    color:var(--text-primary);
+    line-height:1.15;
+    margin: 14px 0 10px;
+    font-weight:700;
+  }
+  .term-body .role{
+    color:var(--amber);
+    font-family:var(--mono);
+    font-size:14px;
+    margin-bottom:16px;
+    display:block;
+  }
+  .cursor{
+    display:inline-block; width:8px; height:16px; background:var(--teal);
+    vertical-align:text-bottom; margin-left:2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+  @keyframes reveal{ to{opacity:1;} }
+
+  .hero-contact{
+    display:flex; flex-wrap:wrap; gap:18px;
+    margin-top:22px;
+    font-family:var(--mono); font-size:12.5px;
+    color:var(--text-muted);
+  }
+  .hero-contact span{color:var(--text-muted);}
+  .hero-contact a{color:var(--text-primary);}
+  .hero-contact a:hover{color:var(--teal);}
+
+  /* ---------- SECTION LABELS ---------- */
+  section{padding: 54px 0;}
+  .sec-head{
+    display:flex; align-items:baseline; gap:12px;
+    margin-bottom:28px;
+    border-bottom:1px solid var(--panel-line);
+    padding-bottom:14px;
+  }
+  .sec-tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--teal);
+    letter-spacing:0.12em; text-transform:uppercase;
+    background: rgba(72,214,198,0.08);
+    border:1px solid rgba(72,214,198,0.25);
+    padding:3px 8px; border-radius:4px;
+  }
+  .sec-head h2{
+    font-size:22px; font-weight:700; color:var(--text-primary);
+  }
+
+  /* ---------- MODULES (certifications) ---------- */
+  .rack{
+    border:1px solid var(--panel-line);
+    border-radius:8px;
+    background:var(--bg-raised);
+    overflow:hidden;
+  }
+  .module{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 18px;
+    border-bottom:1px solid var(--panel-line);
+    font-family:var(--mono); font-size:13.5px;
+  }
+  .module:last-child{border-bottom:none;}
+  .led{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+    flex-shrink:0;
+  }
+  .module .mod-name{color:var(--text-primary); flex:1;}
+  .module .mod-status{color:var(--text-muted); font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* ---------- SKILLS GRID ---------- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap:1px;
+    background:var(--panel-line);
+    border:1px solid var(--panel-line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .skill-cell{
+    background:var(--bg-raised);
+    padding:16px 18px;
+  }
+  .skill-cell .cat{
+    font-family:var(--mono); font-size:10.5px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; display:block;
+  }
+  .skill-cell ul{list-style:none;}
+  .skill-cell li{
+    font-size:13.5px; color:var(--text-primary);
+    padding:3px 0;
+  }
+
+  /* ---------- EXPERIENCE LOG ---------- */
+  .log{position:relative; padding-left:26px;}
+  .log::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px;
+    width:1px; background:var(--panel-line);
+  }
+  .entry{position:relative; padding-bottom:34px;}
+  .entry:last-child{padding-bottom:0;}
+  .entry::before{
+    content:""; position:absolute; left:-26px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+  }
+  .entry-meta{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-muted);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;
+  }
+  .entry h3{font-size:17px; color:var(--text-primary); font-weight:600;}
+  .entry .org{color:var(--amber); font-size:13.5px; font-family:var(--mono); margin-bottom:10px; display:block;}
+  .entry ul{padding-left:18px; color:var(--text-muted); font-size:14px;}
+  .entry li{margin-bottom:6px;}
+  .entry li::marker{color:var(--teal);}
+
+  /* ---------- PROJECTS / REPOS ---------- */
+  .repo-grid{display:grid; grid-template-columns: 1fr 1fr; gap:16px;}
+  .repo-card{
+    background:var(--bg-raised);
+    border:1px solid var(--panel-line);
+    border-radius:8px;
+    padding:20px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .repo-card:hover{border-color: var(--teal); transform: translateY(-2px);}
+  .repo-card .repo-top{
+    display:flex; align-items:center; gap:8px; margin-bottom:10px;
+    font-family:var(--mono); font-size:11px; color:var(--text-muted);
+    text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .repo-card h3{
+    font-family:var(--mono); font-size:15px; color:var(--text-primary);
+    margin-bottom:8px; word-break:break-word;
+  }
+  .repo-card h3 a{color:var(--text-primary);}
+  .repo-card h3 a:hover{color:var(--teal);}
+  .repo-card p{font-size:13.5px; color:var(--text-muted); margin-bottom:14px;}
+  .repo-lang{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--mono); font-size:11.5px; color:var(--text-muted);
+  }
+  .repo-lang .dot{width:8px; height:8px; border-radius:50%; background:var(--amber);}
+  .repo-card .visit{font-family:var(--mono); font-size:12px;}
+
+  .github-cta{
+    margin-top:18px;
+    font-family:var(--mono); font-size:13px; color:var(--text-muted);
+    text-align:center;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-list{display:flex; flex-direction:column; gap:14px;}
+  .edu-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:1px solid var(--panel-line);
+    padding-bottom:14px;
+    flex-wrap:wrap; gap:6px;
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-item .school{font-weight:600; color:var(--text-primary); font-size:15px;}
+  .edu-item .deg{color:var(--text-muted); font-size:13.5px;}
+  .edu-item .when{font-family:var(--mono); font-size:12px; color:var(--amber); white-space:nowrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--panel-line);
+    padding:32px 0 48px;
+    text-align:center;
+    font-family:var(--mono); font-size:12px; color:var(--text-muted);
+  }
+  footer a{color:var(--teal);}
+
+  @media (max-width: 640px){
+    .repo-grid{grid-template-columns: 1fr;}
+    nav.links{gap:14px;}
+    .topbar-inner{flex-direction:column; align-items:flex-start; gap:8px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none; opacity:1;}
+    .term-line{animation:none; opacity:1;}
+    .repo-card{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">tony<span class="dot">@</span>price<span class="dot">:</span>~$</div>
+    <nav class="links">
+      <a href="#certs">Certs</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="term">
+      <div class="term-bar">
+        <span class="term-dot r"></span>
+        <span class="term-dot y"></span>
+        <span class="term-dot g"></span>
+        <span class="term-title">tony@noc-workstation — bash</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line" style="animation-delay:0.05s;"><span class="prompt">$</span> whoami</div>
+        <h1>Tony Price</h1>
+        <span class="role">NOC Technician / Infrastructure &amp; Server Support Engineer</span>
+        <div class="term-line" style="animation-delay:0.2s;"><span class="prompt">$</span> cat summary.txt</div>
+        <div class="term-line" style="animation-delay:0.35s;">IT professional with 5+ years across network operations, Dell PowerEdge server support, and desktop
+engineering. CompTIA-certified across four disciplines, plus a Certified Secure Infrastructure Specialist
+credential. Built custom C# tooling that cut routine server maintenance time by 67%. Currently completing
+a B.S. in Information Technology at WGU.<span class="cursor"></span></div>
+      </div>
+    </div>
+
+    <div class="hero-contact">
+      <span>📍 Lexington, KY</span>
+      <a href="mailto:pricetony1984@gmail.com">pricetony1984@gmail.com</a>
+      <a href="https://github.com/pricetony1984" target="_blank" rel="noopener">github.com/pricetony1984</a>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="sec-head">
+      <span class="sec-tag">01</span>
+      <h2>Installed Modules — Certifications</h2>
+    </div>
+    <div class="rack">
+      <div class="module"><span class="led"></span><span class="mod-name">CompTIA A+ (Core 1 &amp; Core 2)</span><span class="mod-status">Active</span></div>
+      <div class="module"><span class="led"></span><span class="mod-name">CompTIA Network+</span><span class="mod-status">Active</span></div>
+      <div class="module"><span class="led"></span><span class="mod-name">CompTIA Security+</span><span class="mod-status">Active</span></div>
+      <div class="module"><span class="led"></span><span class="mod-name">CompTIA Cloud+</span><span class="mod-status">Active</span></div>
+      <div class="module"><span class="led"></span><span class="mod-name">Certified Secure Infrastructure Specialist</span><span class="mod-status">Active</span></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <span class="sec-tag">02</span>
+      <h2>Technical Skills</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-cell">
+        <span class="cat">Dev &amp; Tooling</span>
+        <ul>
+          <li>C# / Visual Studio</li>
+          <li>Custom automation tooling</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <span class="cat">Directory &amp; Ticketing</span>
+        <ul>
+          <li>Active Directory Services</li>
+          <li>ServiceNow</li>
+          <li>JIRA</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <span class="cat">Server &amp; Hardware</span>
+        <ul>
+          <li>Dell PowerEdge Server Support</li>
+          <li>Authorized Dell Service Provider</li>
+          <li>Authorized Lenovo &amp; HP Provider</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <span class="cat">End-User Support</span>
+        <ul>
+          <li>PC / Desktop Support</li>
+          <li>Windows 10 / 11 Migration</li>
+          <li>Citrix Workspaces</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <span class="cat">Network &amp; Access</span>
+        <ul>
+          <li>VPN Technologies</li>
+          <li>SCCM</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <span class="cat">Backup &amp; Continuity</span>
+        <ul>
+          <li>Tape Backups</li>
+          <li>Cloud Backups</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <span class="sec-tag">03</span>
+      <h2>Experience Log</h2>
+    </div>
+    <div class="log">
+
+      <div class="entry">
+        <div class="entry-meta">May 2025 — Present · Lexington, KY</div>
+        <h3>NOC Technician</h3>
+        <span class="org">The Jockey Club</span>
+        <ul>
+          <li>Monitor network activity using performance monitoring tools to analyze data flow, identify bottlenecks, and optimize network metrics.</li>
+          <li>Collaborate cross-functionally with IT teams, developers, and designers to ensure network reliability and system integration.</li>
+          <li>Developed custom server management software in C# (Visual Studio), reducing routine server maintenance time by 67% (15 min to 5 min).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-meta">Aug 2024 — May 2025 · Frankfort, KY</div>
+        <h3>Desktop Technician</h3>
+        <span class="org">Commonwealth Office of Technology</span>
+        <ul>
+          <li>Executed Windows 10 to 11 migration for an enterprise-scale hardware upgrade rollout, migrating user accounts and configuring new systems.</li>
+          <li>Delivered on-site desktop support throughout the rollout lifecycle.</li>
+          <li>Leveraged ServiceNow, Active Directory, Citrix Workspaces, GlobalConnect VPN, and SCCM to manage hardware deployment and end-user provisioning.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-meta">Jun 2021 — Aug 2024 · New York, NY (Remote / Field)</div>
+        <h3>Server Support Technician — Level 2</h3>
+        <span class="org">Worldwide Tech Services LLC</span>
+        <ul>
+          <li>Senior-level technician responsible for complex troubleshooting across desktops, laptops, and Dell PowerEdge servers; trained and onboarded new hires.</li>
+          <li>Resolved basic to complex hardware and software issues for enterprise clients, maintaining high satisfaction through timely, accurate responses.</li>
+          <li>Promoted from PC Support Technician (Level 2) after handling moderately complex desktop and laptop troubleshooting with direct client interaction.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-meta">May 2020 — Jun 2021 · Plano, TX</div>
+        <h3>PC Support Technician — Level 1</h3>
+        <span class="org">F2Onsite</span>
+        <ul>
+          <li>Performed warranty OEM system repairs and hardware support for end-user devices across multiple client environments.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <span class="sec-tag">04</span>
+      <h2>Projects — github.com/pricetony1984</h2>
+    </div>
+    <div class="repo-grid">
+
+      <div class="repo-card">
+        <div class="repo-top">📦 Public Repository</div>
+        <h3><a href="https://github.com/PriceTony1984/DRF_Server_Management_Tool" target="_blank" rel="noopener">DRF_Server_Management_Tool</a></h3>
+        <p>Tool to aid in weekly maintenance of DRF servers — the same C# automation approach behind the 67% maintenance-time reduction at The Jockey Club.</p>
+        <span class="repo-lang"><span class="dot"></span>C#</span>
+      </div>
+
+      <div class="repo-card">
+        <div class="repo-top">📦 Public Repository</div>
+        <h3><a href="https://github.com/PriceTony1984/Finesse_Tool" target="_blank" rel="noopener">Finesse_Tool</a></h3>
+        <p>A Finesse sign-out tool built to streamline a repetitive workflow step for support technicians.</p>
+        <span class="repo-lang"><span class="dot"></span>Utility</span>
+      </div>
+
+    </div>
+    <div class="github-cta">→ <a href="https://github.com/pricetony1984" target="_blank" rel="noopener">View full profile on GitHub</a></div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head">
+      <span class="sec-tag">05</span>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div>
+          <div class="school">Western Governors University</div>
+          <div class="deg">B.S., Information Technology — Salt Lake City, UT</div>
+        </div>
+        <div class="when">Currently Enrolled</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="school">Murray State University</div>
+          <div class="deg">Computer Science — Murray, KY</div>
+        </div>
+        <div class="when">2002 – 2004</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="school">Daviess County High School</div>
+          <div class="deg">College Preparatory Diploma — Owensboro, KY</div>
+        </div>
+        <div class="when">2002</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 Tony Price · Lexington, KY · <a href="mailto:pricetony1984@gmail.com">pricetony1984@gmail.com</a>
+</footer>
+
+</body>
+</html>
